@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{ab4aa7b0-bd63-4994-a47e-c6224c6cd612}</ProjectGuid>
+    <RootNamespace>SelfExt</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>Usermode</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.props" />
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>winmm.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>winmm.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>winmm.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)Core\Driver\hypervisor;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <UACExecutionLevel>RequireAdministrator</UACExecutionLevel>
+      <AdditionalDependencies>winmm.lib;advapi32.lib;ntdll.lib;ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Core\Driver\hypervisor\hvre.cpp" />
+    <ClCompile Include="Core\Driver\hypervisor\hypercall.cpp" />
+    <ClCompile Include="Core\Process\Process.cpp" />
+    <ClCompile Include="Game\Core\Actor\Actor.cpp" />
+    <ClCompile Include="Game\Core\Decryption\Decryption.cpp" />
+    <ClCompile Include="Game\Features\Aimbot\Aimbot.cpp" />
+    <ClCompile Include="Game\Features\Aimbot\Prediction.cpp" />
+    <ClCompile Include="Game\Features\Triggerbot\Triggerbot.cpp" />
+    <ClCompile Include="Game\Features\Visuals\Visuals.cpp" />
+    <ClCompile Include="Game\Features\World\World.cpp" />
+    <ClCompile Include="Game\Utils\Bones\Bones.cpp" />
+    <ClCompile Include="Game\Utils\Camera\Camera.cpp" />
+    <ClCompile Include="Game\Utils\FName\FName.cpp" />
+    <ClCompile Include="Game\Utils\Math\Math.cpp" />
+    <ClCompile Include="Game\Utils\Player\Player.cpp" />
+    <ClCompile Include="Main.cpp" />
+    <ClCompile Include="Overlay\Core\D3D11\D3D11.cpp" />
+    <ClCompile Include="Overlay\Core\Window\Window.cpp" />
+    <ClCompile Include="Overlay\Menu\Menu.cpp" />
+    <ClCompile Include="Overlay\Menu\MenuThread.cpp" />
+    <ClCompile Include="Overlay\Overlay.cpp" />
+    <ClCompile Include="Packages\Imgui\imgui.cpp" />
+    <ClCompile Include="Packages\Imgui\imgui_demo.cpp" />
+    <ClCompile Include="Packages\Imgui\imgui_draw.cpp" />
+    <ClCompile Include="Packages\Imgui\imgui_impl_dx11.cpp" />
+    <ClCompile Include="Packages\Imgui\imgui_impl_win32.cpp" />
+    <ClCompile Include="Packages\Imgui\imgui_tables.cpp" />
+    <ClCompile Include="Packages\Imgui\imgui_widgets.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <MasM Include="Core\Driver\hypervisor\vmexit.asm" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Core\Driver\driver.hpp" />
+    <ClInclude Include="Core\Driver\hypervisor\hvre.hpp" />
+    <ClInclude Include="Core\Driver\hypervisor\hypercall.hpp" />
+    <ClInclude Include="Core\Driver\hypervisor\hypercall_def.h" />
+    <ClInclude Include="Core\Logger\BaseLog.h" />
+    <ClInclude Include="Core\Logger\Logger.h" />
+    <ClInclude Include="Core\Memory\Memory.h" />
+    <ClInclude Include="Core\Process\Process.h" />
+    <ClInclude Include="Game\Core\Actor\Actor.h" />
+    <ClInclude Include="Game\Core\Decryption\Decryption.h" />
+    <ClInclude Include="Game\Data\Config.h" />
+    <ClInclude Include="Game\Data\Offsets.h" />
+    <ClInclude Include="Game\Data\PerformanceMonitor.h" />
+    <ClInclude Include="Game\Data\Settings.h" />
+    <ClInclude Include="Game\Data\Values.h" />
+    <ClInclude Include="Game\Features\Aimbot\Aimbot.h" />
+    <ClInclude Include="Game\Features\Aimbot\Prediction.h" />
+    <ClInclude Include="Game\Features\Triggerbot\Triggerbot.h" />
+    <ClInclude Include="Game\Features\Visuals\Visuals.h" />
+    <ClInclude Include="Game\Features\World\World.h" />
+    <ClInclude Include="Game\Loops\Entities.h" />
+    <ClInclude Include="Game\Utils\Bones\Bones.h" />
+    <ClInclude Include="Game\Utils\Camera\Camera.h" />
+    <ClInclude Include="Game\Utils\FName\FName.h" />
+    <ClInclude Include="Game\Utils\Math\Math.h" />
+    <ClInclude Include="Game\Utils\Player\Player.h" />
+    <ClInclude Include="Overlay\Core\D3D11\D3D11.h" />
+    <ClInclude Include="Overlay\Core\Window\Window.h" />
+    <ClInclude Include="Overlay\Font.h" />
+    <ClInclude Include="Overlay\Menu\byte.h" />
+    <ClInclude Include="Overlay\Menu\Menu.h" />
+    <ClInclude Include="Overlay\Menu\MenuThread.h" />
+    <ClInclude Include="Overlay\Overlay.h" />
+    <ClInclude Include="Packages\Imgui\imconfig.h" />
+    <ClInclude Include="Packages\Imgui\imgui.h" />
+    <ClInclude Include="Packages\Imgui\imgui_impl_dx11.h" />
+    <ClInclude Include="Packages\Imgui\imgui_impl_win32.h" />
+    <ClInclude Include="Packages\Imgui\imgui_internal.h" />
+    <ClInclude Include="Packages\Imgui\imstb_rectpack.h" />
+    <ClInclude Include="Packages\Imgui\imstb_textedit.h" />
+    <ClInclude Include="Packages\Imgui\imstb_truetype.h" />
+    <ClInclude Include="Packages\Structs\Structs.h" />
+  </ItemGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.targets" />
+  </ImportGroup>
+</Project>
